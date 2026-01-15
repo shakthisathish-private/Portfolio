@@ -1,0 +1,221 @@
+.orbit-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+.orbit-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+.orbit-skill-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.skill-image-circle {
+  width: 100%;
+  height:100%;
+  border-radius: 50%;
+  overflow: hidden;     /* ⬅ THIS is the key */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-skill-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Center */
+.center-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(45deg,white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32px;
+  z-index: 2;
+  animation: centerPulse 3s ease-in-out infinite;
+    overflow: hidden; 
+}
+
+.center-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* .center-icon {
+  box-shadow: 0 0 30px rgba(130, 69, 236, 0.7);
+} */
+
+.center-image {
+  image-rendering: auto;
+}
+
+
+/* Orbit rotates as ONE unit */
+.orbit {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: spin 12s linear infinite;
+}
+
+/* Icons are static */
+.orbiting-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  margin: -25px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: white;
+   z-index: 1;
+   background-clip: padding-box;
+}
+
+.orbiting-icon::before {
+  content: "";
+  position: absolute;
+  inset: -0.5px;          /* ⬅ thinner ring */
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(130, 69, 236, 0),
+    rgba(130, 69, 236, 0.9),
+    rgba(130, 69, 236, 0)
+  );
+  filter: blur(0.5px);    /* ⬅ much softer */
+  animation: glowSpin 4s linear infinite;
+  z-index: -1;
+}
+
+
+@keyframes glowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* Colors */
+.react { background: #61dafb; color: #000; }
+.node { background: #3c873a; }
+.js { background: #f7df1e; color: #000; }
+.html { background: #e34f26; }
+.css { background: #1572b6; }
+.git { background: #f05032; }
+.github { background: #000; }
+
+
+:root {
+  --orbit-radius: 110px;
+}
+
+
+/* ===== Tablet ===== */
+@media (min-width: 768px) {
+  .orbit-container {
+    width: 320px;
+    height: 320px;
+  }
+
+  .orbiting-icon {
+    width: 55px;
+    height: 55px;
+    margin: -27.5px;
+    font-size: 22px;
+  }
+
+  .center-icon {
+    width: 90px;
+    height: 90px;
+    font-size: 34px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --orbit-radius: 150px;
+  }
+}
+
+
+
+/* ===== Laptop and above ===== */
+@media (min-width: 1024px) {
+  .orbit-container {
+    width: 460px;
+    height: 460px;
+  }
+
+  .orbiting-icon {
+    width: 78px;
+    height: 78px;
+    margin: -39px;
+    font-size: 34px;
+  }
+
+  .center-icon {
+    width: 135px;
+    height: 135px;
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --orbit-radius: 245px; /* ⬅ pushed away from center */
+  }
+}
+
+@media (min-width: 1024px) {
+  .orbiting-icon::before {
+    inset: -6px;
+    filter: blur(6px);
+  }
+}
+
+/* 
+.react::before { background: conic-gradient(#61dafb, transparent, #61dafb); }
+.node::before { background: conic-gradient(#3c873a, transparent, #3c873a); } */
+.js::before { background: conic-gradient(#f7df1e, transparent, #f7df1e); }
+.html::before { background: conic-gradient(#e34f26, transparent, #e34f26); }
+/* .css::before { background: conic-gradient(#1572b6, transparent, #1572b6); }
+.git::before { background: conic-gradient(#f05032, transparent, #f05032); }
+.github::before { background: conic-gradient(#ffffff, transparent, #ffffff); }  */
+
+
+/* Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes centerPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}

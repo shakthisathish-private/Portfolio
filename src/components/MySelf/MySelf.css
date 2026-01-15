@@ -1,0 +1,46 @@
+@keyframes fromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fromRight {
+  from {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* LEFT SECTION */
+.scroll-left {
+  animation-name: fromLeft;
+  animation-duration: 1s;
+  animation-timing-function: ease-out;
+
+  /* scroll driven */
+  animation-timeline: view();
+  animation-range: entry 0% exit 60%;
+
+  /* IMPORTANT: allow reset */
+  animation-fill-mode: both;
+}
+
+/* RIGHT SECTION */
+.scroll-right {
+  animation-name: fromRight;
+  animation-duration: 1s;
+  animation-timing-function: ease-out;
+
+  animation-timeline: view();
+  animation-range: entry 0% exit 60%;
+  animation-fill-mode: both;
+}
